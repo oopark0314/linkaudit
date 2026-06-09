@@ -1,0 +1,10 @@
+[project]
+name = "linkaudit"
+version = "0.2.0"
+description = "Report broken, absolute and escaping symlinks under a root as JSON."
+requires-python = ">=3.9"
+authors = [{ name = "Paige Reed" }]
+license = { text = "MIT" }
+
+[project.scripts]
+linkaudit = "linkaudit.cli:main"
