@@ -79,6 +79,13 @@ class AuditTest(unittest.TestCase):
         self.link("ok", "sub/real.txt")
         self.assertEqual(set(self.kinds(kinds=["broken"])), {"gone"})
 
+    def test_root_must_be_a_directory(self):
+        plain = self.root / "sub" / "real.txt"
+        with self.assertRaises(NotADirectoryError):
+            scanner.normalize_root(plain)
+        with self.assertRaises(FileNotFoundError):
+            scanner.normalize_root(self.root / "absent")
+
 
 if __name__ == "__main__":
     unittest.main()
